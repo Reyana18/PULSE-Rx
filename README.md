@@ -76,7 +76,7 @@ They are derived from MIMIC-IV and cannot be redistributed under the PhysioNet d
 | Cohort size and flow (orders, patients, admissions) | `01_preprocessing/*` | `preprocessing/*/…funnel.csv`, `preprocessing/orders/funnel.csv` |
 | Label distribution (PASS 63.3%, INFO 14.3%, WARN 10.0%, CRITICAL 0.1%, NOT CHECKED 12.3%) and other numbers in Results: indication, kidney, NOT CHECKED and INFO reasons, input availability, weight age | `06_tables_figures/make_tables_figures.py` | `tables_figures/PAPER_NUMBERS.txt`, `tables_figures/label_distribution.csv` |
 | Patient-context table (how each input affects the labels) | `04_context_ablation/analyse_context_inputs.py` | `context_ablation/context_inputs_table.csv`, `transitions_<input>.csv`, `CONTEXT_INPUTS_SUMMARY.md` (also copied to `tables_figures/`) |
-| Physician review: dose and indication results (Figure 4 cross-tabulation of 112 dose orders; Table 4 metrics) | `05_physician_scoring/score_physician_review.py` | `physician_review/metrics.csv` (rows `… | final key`), `tables_figures/physician_confusion_matrices.csv` |
+| Physician review: dose and indication results (Figure 4 cross-tabulation of 112 dose orders; Table 4 metrics) | `05_physician_scoring/score_physician_review.py` | `physician_review/crosstab_dose_112.csv` (Figure 4), `physician_review/metrics.csv` (rows `… | final key`), `tables_figures/physician_confusion_matrices.csv` |
 | Per-order trace of the engine steps (used for worked examples) | `03_engine/pulse_rx_engine.py` | `engine/STEP1…STEP8_*.csv`, `engine/ENGINE_STEPS_ALL.xlsx` |
 
 The seeded-error test, the maximum-dose baseline, the potassium signal and the prescriber-response analysis are not part of this release.
@@ -108,11 +108,11 @@ Verified on 6 Dec 2026: the whole release was run end to end (`sh run_all.sh`) f
 |---|---|
 | Steps 1–12 (extraction to final cohort), 31 files | all byte-identical. One exception: the first label of `orders_unmerged/FINAL_funnel.csv` now names the renamed input file, and its numbers are identical |
 | Final cohort `orders.csv` | byte-identical: 1,779,883 orders, 168,974 patients, 398,035 admissions |
-| Engine (ORDER, DRUG_COURSE and STAY results, STEP1–STEP8 traces, 14 CSV files) | byte-identical |
+| Engine (ORDER, DRUG_COURSE and STAY results, STEP1–STEP8 traces, 14 CSV files) | byte-identical. After the run, one column header in `MINUTE_ROWS_FOR_PHYSICIAN.csv` was reworded ("to be confirmed by a physician"). A rerun of the engine gave 13 of 14 files byte-identical; that file differs only in the header, and its data rows are identical |
 | Label distribution | PASS 63.3%, INFO 14.3%, WARN 10.0%, CRITICAL 0.1%, NOT CHECKED 12.3%, as published |
 | Ablation: full copy + 6 ablations (21 result files + per-order extras) | byte-identical |
 | Patient-context table and the 6 transition tables | byte-identical |
-| Physician scoring (metrics, scored sheets, disagreements, notes) | byte-identical (run with the private inputs). The text of `crcl_sex_check.txt` differs only in the script names it quotes |
+| Physician scoring (metrics, scored sheets, disagreements, notes) | byte-identical (run with the private inputs). The text of `crcl_sex_check.txt` differs only in the script names it quotes. `crosstab_dose_112.csv` (Figure 4, added after the run) is byte-identical to the separately made cross-tab |
 
 Outputs of one full run take about 25 GB.
 

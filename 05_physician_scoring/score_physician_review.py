@@ -21,7 +21,7 @@ if not all((C.PHYSICIAN_WORKBOOK, C.PHYSICIAN_KEY_BUILD, C.PHYSICIAN_KEY_FINAL, 
     print("physician review inputs not set in config.yaml: step 05 skipped"); sys.exit(0)
 OUT = C.PHYSICIAN_DIR; WB = C.PHYSICIAN_WORKBOOK; os.makedirs(OUT, exist_ok=True)
 from indication_map import stable_groups, patient_groups
-FILES = ["sheet1_dose_scored.csv", "sheet1_indication_rows.csv", "sheet2_indication_scored.csv", "metrics.csv", "disagreements.csv", "q3_notes.csv", "crcl_sex_check.txt", "PHYSICIAN_V1_SUMMARY.md"]
+FILES = ["sheet1_dose_scored.csv", "sheet1_indication_rows.csv", "sheet2_indication_scored.csv", "metrics.csv", "disagreements.csv", "q3_notes.csv", "crcl_sex_check.txt", "crosstab_dose_112.csv", "PHYSICIAN_REVIEW_SUMMARY.md"]
 for f in FILES:
     if os.path.exists(OUT + "/" + f): sys.exit("exists, not overwritten: " + f)
 TRUNC_USER = [15, 17, 20, 21, 22, 23, 31, 33, 34, 52, 53, 54]
@@ -195,6 +195,13 @@ for _, x in S2.iterrows():
 DIS = pd.DataFrame(DIS)
 Q3 = S1[S1.q3_raw.str.strip() != ""][["card", "drug", "q3_raw", "phys", "final_label", "final_comparison", "stable_daily_low", "stable_daily_high"]]
 # ---------------- save ----------------
+# ---- Figure 4: physician verdict x engine label, all 112 dose cards (final key); WARN split by direction (every CRITICAL is above the range)
+def _eng(l, c): return ("WARN-above" if c.startswith("ABOVE") else "WARN-below" if "BELOW" in c else "WARN-?") if l == "WARN" else l
+_R, _C = ["INSIDE", "BELOW", "ABOVE", "UNDECIDABLE"], ["PASS", "INFO", "WARN-below", "WARN-above", "CRITICAL", "NOT CHECKED"]
+_e = [_eng(l, c) for l, c in zip(S1.final_label, S1.final_comparison)]; assert len(S1) == 112 and set(_e) <= set(_C) and set(S1.phys) <= set(_R)
+XT = pd.crosstab(pd.Categorical(S1.phys, _R), pd.Categorical(_e, _C), dropna=False)
+XT.index = ["INSIDE", "BELOW", "ABOVE", "UNDECIDABLE (\"None\")"]; XT.index.name = "physician"; XT.columns.name = None
+XT["Total"] = XT.sum(axis=1); XT.loc["Total"] = XT.sum(); XT.to_csv(OUT + "/crosstab_dose_112.csv")
 S1.drop(columns=["diagnosis_line"]).to_csv(OUT + "/sheet1_dose_scored.csv", index=False); R1.to_csv(OUT + "/sheet1_indication_rows.csv", index=False)
 S2.to_csv(OUT + "/sheet2_indication_scored.csv", index=False); M = pd.DataFrame(MET); M.to_csv(OUT + "/metrics.csv", index=False)
 DIS.to_csv(OUT + "/disagreements.csv", index=False); Q3.to_csv(OUT + "/q3_notes.csv", index=False)

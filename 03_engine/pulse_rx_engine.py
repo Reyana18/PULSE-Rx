@@ -111,7 +111,7 @@ _drugs_here = set(O["drug"].str.lower().str.strip())
 MT = S[(S["tim"] == "minute") & S["_g"].isin(_drugs_here)]
 _tpl = pd.DataFrame({"sheet": "S", "row_id": MT.index, "Generic": MT["Generic"], "Route": MT["Route"], "Indication": MT["Indication"], "Type of Doses": MT["Type of Doses"], "Administration": MT["Administration"],
     "dose: single mg": MT["sg"], "dose: min mg": MT["mn"], "dose: max mg": MT["mx"], "dose: mg per kg": MT["pk"], "STABLE Single Frequency": MT["f1"], "STABLE Min Frequency": MT["fmin"], "STABLE Max Frequency": MT["fmax"],
-    "what the frequency may mean (my guess, check)": "minutes of injection or infusion time (or a rate), not times per day",
+    "what the frequency may mean (to be confirmed by a physician)": "minutes of injection or infusion time (or a rate), not times per day",
     "use_YES_NO": "", "times_per_day_min": "", "times_per_day_max": ""})
 _tpl.to_csv(OUT + "/MINUTE_ROWS_FOR_PHYSICIAN.csv", index=False); print("minute rows for the physician:", len(_tpl), "->", OUT + "/MINUTE_ROWS_FOR_PHYSICIAN.csv")
 MIN_OVR = {}
