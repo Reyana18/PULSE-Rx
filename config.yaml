@@ -1,0 +1,12 @@
+# PULSE-Rx configuration: the only file with paths. Relative paths are read relative to this file's folder.
+# Or keep a private copy elsewhere and point to it with:  export PULSE_RX_CONFIG=/path/to/my_config.yaml
+MIMIC_DIR: /path/to/physionet.org/files/mimiciv/3.1    # folder that contains hosp/ and icu/ (credentialed PhysioNet access)
+KB_PATH: /path/to/STABLE.xlsx    # download from figshare DOI 10.6084/m9.figshare.34077864
+OUTPUT_DIR: /path/to/pulse_rx_outputs                   # all outputs (patient-level MIMIC-derived data: do not share)
+
+# Optional, private inputs for step 05 (physician review). Not distributed: they contain review cards built from MIMIC-IV.
+# Leave blank to skip step 05.
+PHYSICIAN_WORKBOOK:              # returned review workbook (.xlsx)
+PHYSICIAN_KEY_BUILD:             # blinded answer key written with the workbook (card -> order, engine answer at build time)
+PHYSICIAN_KEY_FINAL:             # the same cards with the final engine's answers
+PHYSICIAN_BUILD_ENGINE_RESULTS:  # ORDER_RESULTS.csv of the engine version used when the cards were built (reasons for the build key)

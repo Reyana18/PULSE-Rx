@@ -1,0 +1,20 @@
+# never commit MIMIC-IV data or any output (patient-level data)
+*.csv
+*.csv.gz
+*.parquet
+*.pkl
+*.db
+*.sqlite
+outputs/
+pulse_rx_outputs/
+# private copies of the config with real paths
+my_config.yaml
+*.local.yaml
+# Python and OS junk
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+__MACOSX/
+*.xlsx

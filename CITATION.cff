@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper and the knowledge base."
+title: "PULSE-Rx: code release"
+authors:
+  - family-names: Shahid
+    given-names: Reyana
+  - family-names: Wahid Anik
+    given-names: Ferdous
+  - family-names: Foyez
+    given-names: Tahmina
+  - name: Ohidujjaman
+  - family-names: Mamun
+    given-names: Khondaker A.
+license: MIT
+version: "1.0"
+date-released: "2026-12-06"
+references:
+  - type: dataset
+    title: "STABLE: a structured dataset for cardiovascular drug prescription auditing"
+    doi: 10.6084/m9.figshare.34077864
+  - type: dataset
+    title: "MIMIC-IV (version 3.1)"
+    doi: 10.13026/kpb9-mt58
