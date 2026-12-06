@@ -18,3 +18,4 @@ __pycache__/
 .DS_Store
 __MACOSX/
 *.xlsx
+!knowledge_base/STABLE_RE.xlsx

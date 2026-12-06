@@ -14,7 +14,7 @@ It holds **code only**. It contains no MIMIC-IV data, no patient identifiers, no
 ## Requirements
 
 - **MIMIC-IV v3.1.** Access requires a credentialed PhysioNet account and the signed data use agreement (https://physionet.org/content/mimiciv/3.1/). Download the `hosp/` and `icu/` modules; the original `.csv.gz` files can be used as they are.
-- **Knowledge base (STABLE).** Download it from figshare: DOI [10.6084/m9.figshare.34077864](https://doi.org/10.6084/m9.figshare.34077864), and set `KB_PATH` in `config.yaml` to the downloaded file. The paper used the workbook with MD5 `4ace97c059f3cb922ab36d04412ec641`; check it with `md5 <file>` (macOS) or `md5sum <file>` (Linux).
+- **Knowledge base (STABLE-RE).** The engine reads STABLE-RE, included as `knowledge_base/STABLE_RE.xlsx` (MD5 `6048d69b1ef71dabbf19379f449d1973`). It is a version of STABLE (figshare DOI [10.6084/m9.figshare.34077864](https://doi.org/10.6084/m9.figshare.34077864)) restructured for rule execution. The figshare tables are the reference dataset, but they have a different layout and cannot be read by the engine. Knowledge-base changes made for this study were approved by a physician.
 - **Python 3.14.6** with the pinned packages in `requirements.txt`:
   ```sh
   python3.14 -m venv .venv
@@ -29,7 +29,7 @@ All paths are in one file, `config.yaml`:
 | Key | Meaning |
 |---|---|
 | `MIMIC_DIR` | MIMIC-IV v3.1 folder that contains `hosp/` and `icu/` |
-| `KB_PATH` | the STABLE workbook downloaded from figshare |
+| `KB_PATH` | the STABLE-RE workbook, `knowledge_base/STABLE_RE.xlsx` (included) |
 | `OUTPUT_DIR` | where every output is written. This is patient-level data: keep it private. |
 | `PHYSICIAN_*` | optional, private inputs for step 05 (see below). Leave them blank to skip that step. |
 
@@ -94,7 +94,7 @@ These are kept as they are so that the release reproduces the paper exactly. The
 ## Notes on reproducibility
 
 - **Two steps were rebuilt.** The original scripts for step 6 (`collapse_same_start_rows.py`) and step 7 (`extract_kidney_labs.py`) were not kept. Both were rebuilt from their outputs, and both rebuilds reproduce the original output files byte for byte (checked by MD5).
-- **One knowledge base everywhere.** Some preprocessing steps originally read earlier versions of the STABLE workbook: the outlier limit in step 8, the combination list in step 10, and the band edges in step 12. With the published workbook the results are identical: step 12's output is byte-identical, and step 8's outlier limits differ only for hydrochlorothiazide, where no order comes near either limit.
+- **One knowledge base everywhere.** Some preprocessing steps originally read earlier versions of the STABLE workbook: the outlier limit in step 8, the combination list in step 10, and the band edges in step 12. With STABLE-RE the results are identical: step 12's output is byte-identical, and step 8's outlier limits differ only for hydrochlorothiazide, where no order comes near either limit.
 - **Removed call.** `build_orders.py` originally also ran an older band merge whose result was not used. The final cohort is merged in step 12, so that call was removed.
 - **Weight rule.** A measurement is checked against the patient's own weights when there are **≥ 2 other** distinct weights within 365 days. It is rejected if it lies outside 0.67–1.5 × their median. Otherwise it is kept only if it is within 30–250 kg. Values < 20 kg or > 650 kg are never used.
 - **CrCl** is Cockcroft–Gault with actual body weight and × 0.85 for women.
@@ -143,7 +143,7 @@ Outputs of one full run take about 25 GB.
 | `score_physician_v1.py` | `05_physician_scoring/score_physician_review.py` |
 | `make_summary_v1.py` | `05_physician_scoring/write_physician_summary.py` |
 | `final_numbers_v20.py` | `06_tables_figures/make_tables_figures.py` (seeded-error, baseline and potassium sections removed) |
-| `STABLE_RE_PLUS_v6.xlsx` | downloaded from figshare (not in this repository) |
+| `STABLE_RE_PLUS_v6.xlsx` | `knowledge_base/STABLE_RE.xlsx` (internal sheets removed; every column the code reads is unchanged) |
 | (new) | `pulse_config.py`, `config.yaml`, `run_all.sh`, `requirements.txt`, `LICENSE` |
 
 Intermediate output files were renamed the same way:

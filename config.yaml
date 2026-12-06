@@ -1,7 +1,7 @@
 # PULSE-Rx configuration: the only file with paths. Relative paths are read relative to this file's folder.
 # Or keep a private copy elsewhere and point to it with:  export PULSE_RX_CONFIG=/path/to/my_config.yaml
 MIMIC_DIR: /path/to/physionet.org/files/mimiciv/3.1    # folder that contains hosp/ and icu/ (credentialed PhysioNet access)
-KB_PATH: /path/to/STABLE.xlsx    # download from figshare DOI 10.6084/m9.figshare.34077864
+KB_PATH: knowledge_base/STABLE_RE.xlsx    # STABLE-RE, included in this repository
 OUTPUT_DIR: /path/to/pulse_rx_outputs                   # all outputs (patient-level MIMIC-derived data: do not share)
 
 # Optional, private inputs for step 05 (physician review). Not distributed: they contain review cards built from MIMIC-IV.
